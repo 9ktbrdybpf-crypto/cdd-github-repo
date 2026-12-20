@@ -6,8 +6,7 @@ set -Eeuo pipefail
 
 # 設定
 AWS_ACCOUNT_ID="${AWS_ACCOUNT_ID:-}"
-CF_ROLE_PREFIX="${CF_ROLE_PREFIX:-cdd-d00}"
-DEPLOY_ENV="${DEPLOY_ENV:-d00}"
+CF_ROLE_NAME="${CF_ROLE_NAME:-CloudFormationServiceRole}"
 
 # AWS_ACCOUNT_ID が指定されていない場合は自動取得
 if [[ -z "$AWS_ACCOUNT_ID" ]]; then
@@ -16,7 +15,6 @@ if [[ -z "$AWS_ACCOUNT_ID" ]]; then
   echo "AWS_ACCOUNT_ID: $AWS_ACCOUNT_ID"
 fi
 
-CF_ROLE_NAME="${CF_ROLE_PREFIX}-iam-role-cfn-codepl"
 CF_ROLE_ARN="arn:aws:iam::${AWS_ACCOUNT_ID}:role/${CF_ROLE_NAME}"
 
 echo "================================================"
@@ -56,12 +54,7 @@ aws iam put-role-policy \
         "iam:TagRole",
         "iam:UntagRole"
       ],
-      "Resource": [
-        "arn:aws:iam::'"${AWS_ACCOUNT_ID}"':role/cdd-*",
-        "arn:aws:iam::'"${AWS_ACCOUNT_ID}"':role/githubapp-*",
-        "arn:aws:iam::'"${AWS_ACCOUNT_ID}"':instance-profile/cdd-*",
-        "arn:aws:iam::'"${AWS_ACCOUNT_ID}"':instance-profile/githubapp-*"
-      ]
+      "Resource": "*"
     }
   ]
 }'
@@ -92,3 +85,4 @@ echo "    --template-body file://src/vpc-ec2-autoscaling.yaml \\"
 echo "    --parameters ParameterKey=EnvironmentPrefix,ParameterValue=githubapp-test \\"
 echo "    --region ap-northeast-1 \\"
 echo "    --role-arn $CF_ROLE_ARN"
+
