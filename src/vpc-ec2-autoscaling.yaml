@@ -266,7 +266,7 @@ Resources:
         Version: !GetAtt LaunchTemplate.LatestVersionNumber
       MinSize: 2
       MaxSize: 4
-      DesiredCapacity: 2
+      DesiredCapacity: 1
       HealthCheckType: EC2
       HealthCheckGracePeriod: 300
       Tags:
