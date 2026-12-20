@@ -108,18 +108,12 @@ Resources:
     Properties:
       AllocationId: !GetAtt NATGatewayEIP1.AllocationId
       SubnetId: !Ref PublicSubnet1
-      Tags:
-        - Key: Name
-          Value: !Sub ${EnvironmentPrefix}-nat-gateway-1
 
   NATGateway2:
     Type: AWS::EC2::NatGateway
     Properties:
       AllocationId: !GetAtt NATGatewayEIP2.AllocationId
       SubnetId: !Ref PublicSubnet2
-      Tags:
-        - Key: Name
-          Value: !Sub ${EnvironmentPrefix}-nat-gateway-2
 
   # Public Route Table
   PublicRouteTable:
@@ -264,6 +258,8 @@ Resources:
   # Auto Scaling Group
   AutoScalingGroup:
     Type: AWS::AutoScaling::AutoScalingGroup
+    DependsOn:
+      - EC2SecurityGroup
     Properties:
       VPCZoneIdentifier:
         - !Ref PrivateSubnet1
