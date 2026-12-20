@@ -7,6 +7,7 @@ AWS_REGION="${AWS_REGION:-ap-northeast-1}"
 AWS_ACCOUNT_ID="${AWS_ACCOUNT_ID:?AWS_ACCOUNT_ID is required}"
 DEPLOY_ENV="${DEPLOY_ENV:?DEPLOY_ENV is required}"
 PARAM_ENV="${PARAM_ENV:?PARAM_ENV is required}"
+STACK_PREFIX="${STACK_PREFIX:-cfn-stack}"
 
 TEMPLATE_DIRECTORY="src"
 PARAMETER_DIRECTORY="parameters"
@@ -38,7 +39,7 @@ get_stack_name(){
   filename="$(basename "$1")"
   filename="${filename%.yaml}"
   filename="${filename%.yml}"
-  printf 'cdd-%s-cfn-stack-%s' "${DEPLOY_ENV}" "${filename}"
+  printf '%s-%s-%s' "${STACK_PREFIX}" "${DEPLOY_ENV}" "${filename}"
 }
 
 validate_stack_name() {
