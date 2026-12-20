@@ -43,67 +43,28 @@ echo "Role ARN: $CF_ROLE_ARN"
 echo ""
 
 # CloudFormation ロールへのポリシー付与
-echo "Adding IAM permissions to CloudFormation role..."
+echo "Adding AdministratorAccess policy to CloudFormation role..."
 
-aws iam put-role-policy \
+# AdministratorAccess マネージドポリシーをアタッチ
+aws iam attach-role-policy \
   --role-name "$CF_ROLE_NAME" \
-  --policy-name CloudFormationIAMPolicy \
-  --policy-document '{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "iam:CreateRole",
-        "iam:DeleteRole",
-        "iam:GetRole",
-        "iam:PassRole",
-        "iam:PutRolePolicy",
-        "iam:DeleteRolePolicy",
-        "iam:CreateInstanceProfile",
-        "iam:DeleteInstanceProfile",
-        "iam:AddRoleToInstanceProfile",
-        "iam:RemoveRoleFromInstanceProfile",
-        "iam:ListRolePolicies",
-        "iam:ListAttachedRolePolicies",
-        "iam:AttachRolePolicy",
-        "iam:DetachRolePolicy",
-        "iam:TagRole",
-        "iam:UntagRole"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "autoscaling:CreateAutoScalingGroup",
-        "autoscaling:DeleteAutoScalingGroup",
-        "autoscaling:DescribeAutoScalingGroups",
-        "autoscaling:UpdateAutoScalingGroup",
-        "autoscaling:CreateLaunchConfiguration",
-        "autoscaling:DeleteLaunchConfiguration",
-        "autoscaling:DescribeLaunchConfigurations",
-        "autoscaling:CreateScalingPolicy",
-        "autoscaling:DeletePolicy"
-      ],
-      "Resource": "*"
-    }
-  ]
-}'
+  --policy-arn arn:aws:iam::aws:policy/AdministratorAccess
 
-echo "✓ IAM permissions added successfully"
+echo "✓ AdministratorAccess policy attached successfully"
 echo ""
 
 # 権限確認
-echo "Verifying IAM permissions..."
-POLICY=$(aws iam get-role-policy \
+echo "Verifying AdministratorAccess policy..."
+ATTACHED=$(aws iam list-attached-role-policies \
   --role-name "$CF_ROLE_NAME" \
-  --policy-name CloudFormationIAMPolicy \
-  --query 'RolePolicyDocument.Statement[0].Action' \
+  --query 'AttachedPolicies[?PolicyName==`AdministratorAccess`]' \
   --output text)
 
-echo "✓ Permissions applied:"
-echo "  $POLICY" | tr ' ' '\n' | sed 's/^/  - /'
+if [[ -n "$ATTACHED" ]]; then
+  echo "✓ AdministratorAccess policy is attached"
+else
+  echo "✗ Warning: AdministratorAccess policy not found"
+fi
 
 echo ""
 echo "================================================"
