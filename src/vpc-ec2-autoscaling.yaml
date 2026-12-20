@@ -241,11 +241,11 @@ Resources:
               DeleteOnTermination: true
               Encrypted: false
         IamInstanceProfile:
-          Arn: !GetAtt EC2InstanceProfile.Arn
+          Name: !Ref EC2InstanceProfile
         SecurityGroupIds:
           - !Ref EC2SecurityGroup
         MetadataOptions:
-          HttpTokens: required
+          HttpTokens: optional
           HttpPutResponseHopLimit: 1
         Monitoring:
           Enabled: false
