@@ -39,7 +39,7 @@ get_stack_name(){
   filename="$(basename "$1")"
   filename="${filename%.yaml}"
   filename="${filename%.yml}"
-  printf '%s-%s-%s' "${STACK_PREFIX}" "${DEPLOY_ENV}" "${filename}"
+  printf '%s-%s' "${STACK_PREFIX}" "${filename}"
 }
 
 validate_stack_name() {
