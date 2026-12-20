@@ -1,5 +1,8 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: VPC with NAT Gateway, Private EC2 instances in Auto Scaling Group with Session Manager access
+Description: VPC with NAT Gateway, Private EC2 instances in Auto Scaling Group with Session Manager access.
+
+Metadata:
+  LastUpdated: "2026-12-20"
 
 Parameters:
   EnvironmentPrefix:
