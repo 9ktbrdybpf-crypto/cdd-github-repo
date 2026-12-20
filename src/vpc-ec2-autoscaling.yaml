@@ -193,12 +193,6 @@ Resources:
     Properties:
       GroupDescription: Security group for EC2 instances
       VpcId: !Ref VPC
-      SecurityGroupIngress:
-        - IpProtocol: tcp
-          FromPort: 443
-          ToPort: 443
-          CidrIp: 10.0.0.0/16
-          Description: HTTPS for Session Manager
       Tags:
         - Key: Name
           Value: !Sub ${EnvironmentPrefix}-sg
