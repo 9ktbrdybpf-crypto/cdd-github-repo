@@ -6,13 +6,30 @@ set -Eeuo pipefail
 
 # 設定
 AWS_ACCOUNT_ID="${AWS_ACCOUNT_ID:-}"
-CF_ROLE_NAME="${CF_ROLE_NAME:-CloudFormationServiceRole}"
+
+# CloudFormation ロール名を指定（環境に合わせて変更）
+# 使用例: CF_ROLE_NAME=MyCloudFormationRole bash setup-cloudformation-iam.sh
+CF_ROLE_NAME="${CF_ROLE_NAME:-}"
 
 # AWS_ACCOUNT_ID が指定されていない場合は自動取得
 if [[ -z "$AWS_ACCOUNT_ID" ]]; then
   echo "AWS_ACCOUNT_ID を取得しています..."
   AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
   echo "AWS_ACCOUNT_ID: $AWS_ACCOUNT_ID"
+fi
+
+# CF_ROLE_NAME が指定されていない場合はエラー
+if [[ -z "$CF_ROLE_NAME" ]]; then
+  echo "❌ エラー: CloudFormation ロール名を指定してください"
+  echo ""
+  echo "使用方法:"
+  echo "  CF_ROLE_NAME=<ロール名> bash setup-cloudformation-iam.sh"
+  echo ""
+  echo "例:"
+  echo "  CF_ROLE_NAME=CloudFormationServiceRole bash setup-cloudformation-iam.sh"
+  echo "  CF_ROLE_NAME=cdd-d00-iam-role-cfn-codepl bash setup-cloudformation-iam.sh"
+  echo ""
+  exit 1
 fi
 
 CF_ROLE_ARN="arn:aws:iam::${AWS_ACCOUNT_ID}:role/${CF_ROLE_NAME}"
@@ -85,4 +102,5 @@ echo "    --template-body file://src/vpc-ec2-autoscaling.yaml \\"
 echo "    --parameters ParameterKey=EnvironmentPrefix,ParameterValue=githubapp-test \\"
 echo "    --region ap-northeast-1 \\"
 echo "    --role-arn $CF_ROLE_ARN"
+
 
