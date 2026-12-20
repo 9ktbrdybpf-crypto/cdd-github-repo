@@ -264,7 +264,7 @@ Resources:
       LaunchTemplate:
         LaunchTemplateId: !Ref LaunchTemplate
         Version: !GetAtt LaunchTemplate.LatestVersionNumber
-      MinSize: 2
+      MinSize: 1
       MaxSize: 4
       DesiredCapacity: 1
       HealthCheckType: EC2
