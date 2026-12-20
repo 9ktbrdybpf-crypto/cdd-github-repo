@@ -84,9 +84,17 @@ get_parameters_file() {
 }
 
 get_stack_status() {
-  aws cloudformation describe-stacks \
+  local status
+  status=$(aws cloudformation describe-stacks \
     --stack-name "$1" --region "${AWS_REGION}" \
-    --query 'Stacks[0].StackStatus' --output text 2>/dev/null || true
+    --query 'Stacks[0].StackStatus' --output text 2>/dev/null || true)
+
+  # DELETE_COMPLETE は実質スタック不存在と同じなので、空文字列を返す
+  if [[ "$status" == "DELETE_COMPLETE" ]]; then
+    printf ''
+  else
+    printf '%s' "$status"
+  fi
 }
 
 wait_for_change_set() {
