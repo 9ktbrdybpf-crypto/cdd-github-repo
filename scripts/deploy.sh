@@ -64,6 +64,8 @@ get_role_arn() {
 get_capabilities() {
   if is_iam_template "$1"; then
     printf 'CAPABILITY_NAMED_IAM'
+  elif grep -q 'AWS::IAM::' "$1"; then
+    printf 'CAPABILITY_IAM'
   else
     printf '%s' ""
   fi
