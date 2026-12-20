@@ -172,7 +172,7 @@ create_change_set_for_template() {
 
   stack_status="$(get_stack_status "${stack_name}")"
   case "${stack_status}" in
-    "" | None | REVIEW_IN_PROGRESS ) change_set_type="CREATE" ;;
+    "" | None | REVIEW_IN_PROGRESS | DELETE_COMPLETE ) change_set_type="CREATE" ;;
     ROLLBACK_COMPLETE) fail "${stack_name} is in ROLLBACK_COMPLETE. Delete the stack first." ;;
     *_IN_PROGRESS ) fail "${stack_name} is ${stack_status}. Retry after it finishes." ;;
     *) change_set_type="UPDATE" ;;
